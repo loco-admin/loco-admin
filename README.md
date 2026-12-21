@@ -39,20 +39,20 @@ Forms, tables, actions, policies, navigation, notifications, and relation manage
 
 | Document | Scope |
 |---|---|
-| [01 Overview](01-overview.md) | Vision, goals, non-goals, terminology |
-| [02 Architecture](02-architecture.md) | Components, crate boundaries, request lifecycle |
-| [03 Panel System](03-panel-system.md) | Panel registration, routing, lifecycle |
-| [04 Resource System](04-resource-system.md) | Resource definitions and CRUD behavior |
-| [05 Form Builder](05-form-builder.md) | Fields, validation, form lifecycle |
-| [06 Table Builder](06-table-builder.md) | Columns, filters, sorting, pagination |
-| [07 Dashboard and Widgets](07-dashboard-widgets.md) | Dashboard, widgets, custom pages |
-| [08 Actions and Policies](08-actions-and-policies.md) | Authorization and action execution |
-| [09 Frontend System](09-frontend-system.md) | HTMX, Alpine.js, Tailwind CSS, assets |
-| [10 Runtime and Performance](10-runtime-and-performance.md) | Memory, concurrency, caching, cancellation |
-| [11 Security](11-security.md) | Threat model and security requirements |
-| [12 Extensibility](12-extensibility.md) | Custom fields, columns, widgets, hooks |
-| [13 Testing and Benchmarking](13-testing-and-benchmarking.md) | Quality strategy and performance gates |
-| [14 Roadmap](14-roadmap.md) | Delivery phases and acceptance criteria |
+| [01 Overview](docs/01-overview.md) | Vision, goals, non-goals, terminology |
+| [02 Architecture](docs/02-architecture.md) | Components, crate boundaries, request lifecycle |
+| [03 Panel System](docs/03-panel-system.md) | Panel registration, routing, lifecycle |
+| [04 Resource System](docs/04-resource-system.md) | Resource definitions and CRUD behavior |
+| [05 Form Builder](docs/05-form-builder.md) | Fields, validation, form lifecycle |
+| [06 Table Builder](docs/06-table-builder.md) | Columns, filters, sorting, pagination |
+| [07 Dashboard and Widgets](docs/07-dashboard-widgets.md) | Dashboard, widgets, custom pages |
+| [08 Actions and Policies](docs/08-actions-and-policies.md) | Authorization and action execution |
+| [09 Frontend System](docs/09-frontend-system.md) | HTMX, Alpine.js, Tailwind CSS, assets |
+| [10 Runtime and Performance](docs/10-runtime-and-performance.md) | Memory, concurrency, caching, cancellation |
+| [11 Security](docs/11-security.md) | Threat model and security requirements |
+| [12 Extensibility](docs/12-extensibility.md) | Custom fields, columns, widgets, hooks |
+| [13 Testing and Benchmarking](docs/13-testing-and-benchmarking.md) | Quality strategy and performance gates |
+| [14 Roadmap](docs/14-roadmap.md) | Delivery phases and acceptance criteria |
 
 ## Important implementation note
 
