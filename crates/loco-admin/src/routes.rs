@@ -993,12 +993,19 @@ async fn export(
     Ok(response)
 }
 
-/// Quote a CSV field when needed.
+/// Neutralize spreadsheet formulas and quote a CSV field when needed.
 fn csv_escape(value: &str) -> String {
-    if value.contains([',', '"', '\n', '\r']) {
-        format!("\"{}\"", value.replace('"', "\"\""))
+    let needs_neutralization = value.starts_with(['=', '+', '-', '@', '\t', '\r'])
+        && !value.parse::<f64>().is_ok_and(f64::is_finite);
+    let sanitized = if needs_neutralization {
+        format!("'{value}")
     } else {
         value.to_string()
+    };
+    if sanitized.contains([',', '"', '\n', '\r']) {
+        format!("\"{}\"", sanitized.replace('"', "\"\""))
+    } else {
+        sanitized
     }
 }
 
@@ -1748,4 +1755,39 @@ async fn related_sections(
         );
     }
     Ok(serde_json::json!(sections))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::csv_escape;
+
+    #[test]
+    fn csv_escape_neutralizes_formula_prefixes() {
+        assert_eq!(csv_escape("=1+1"), "'=1+1");
+        assert_eq!(csv_escape("+cmd|'/C calc'!A0"), "'+cmd|'/C calc'!A0");
+        assert_eq!(csv_escape("-2+3"), "'-2+3");
+        assert_eq!(csv_escape("@SUM(1+1)"), "'@SUM(1+1)");
+        assert_eq!(csv_escape("\t123"), "'\t123");
+        assert_eq!(csv_escape("\r123"), "\"'\r123\"");
+        assert_eq!(csv_escape("-inf"), "'-inf");
+        assert_eq!(csv_escape("+NaN"), "'+NaN");
+    }
+
+    #[test]
+    fn csv_escape_preserves_numbers_and_normal_text() {
+        assert_eq!(csv_escape("-5000"), "-5000");
+        assert_eq!(csv_escape("+42.5"), "+42.5");
+        assert_eq!(csv_escape("-3.14e-2"), "-3.14e-2");
+        assert_eq!(csv_escape("hello"), "hello");
+        assert_eq!(csv_escape(""), "");
+    }
+
+    #[test]
+    fn csv_escape_quotes_special_characters_after_neutralization() {
+        assert_eq!(csv_escape("=SUM(\"A1\")"), "\"'=SUM(\"\"A1\"\")\"");
+        assert_eq!(csv_escape("=1,2"), "\"'=1,2\"");
+        assert_eq!(csv_escape("a,b"), "\"a,b\"");
+        assert_eq!(csv_escape("say \"hi\""), "\"say \"\"hi\"\"\"");
+        assert_eq!(csv_escape("line1\nline2"), "\"line1\nline2\"");
+    }
 }
